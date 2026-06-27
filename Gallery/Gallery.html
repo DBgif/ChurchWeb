@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engaging Gallery</title>
+  <link rel="stylesheet" href="Gallery.css">
+</head>
+<body>
+  <div class="container">
+    <div class="filter-buttons">
+      <button class="active" data-name="all">All</button>
+      <button data-name="phones">Phones</button>
+      <button data-name="clothes">Clothes</button>
+      <button data-name="shoes">Shoes</button>
+      <button data-name="videos">Videos</button>
+    </div>
+
+    <div class="filterable-cards">
+      <!-- Phones -->
+      <div class="card" data-name="phones">
+        <img src="https://source.unsplash.com/300x210/?phone" alt="Phone" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Latest Phone</h6>
+          <p class="card-text">Latest smartphone model with advanced features.</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="phones">
+        <img src="https://source.unsplash.com/300x210/?iphone" alt="iPhone" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Premium iPhone</h6>
+          <p class="card-text">Premium iPhone with cutting-edge technology.</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="phones">
+        <img src="https://source.unsplash.com/300x210/?android" alt="Android" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Android Powerhouse</h6>
+          <p class="card-text">High-performance Android device.</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="phones">
+        <img src="https://source.unsplash.com/300x210/?smartphone" alt="Smartphone" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Budget Smartphone</h6>
+          <p class="card-text">Affordable yet powerful smartphone option.</p>
+        </div>
+      </div>
+
+      <!-- Clothes -->
+      <div class="card" data-name="clothes">
+        <img src="https://source.unsplash.com/300x210/?shirt" alt="Shirt" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Casual Shirt</h6>
+          <p class="card-text">Stylish and comfortable casual shirt.</p>
+        </div>
+      </div>
+
+      <!-- Shoes -->
+      <div class="card" data-name="shoes">
+        <img src="https://source.unsplash.com/300x210/?sneakers" alt="Sneakers" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Comfort Sneakers</h6>
+          <p class="card-text">Everyday comfortable sneakers for all occasions.</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="shoes">
+        <img src="https://source.unsplash.com/300x210/?boots" alt="Boots" onclick="openLightbox(this)">
+        <div class="card-body">
+          <h6 class="card-title">Durable Boots</h6>
+          <p class="card-text">Rugged boots built for adventure.</p>
+        </div>
+      </div>
+
+      <!-- Videos (replace src with your sample1.mp4, sample2.mp4) -->
+      <div class="card" data-name="videos">
+        <div class="media-wrapper">
+          <video src="sample1.mp4" controls onclick="openLightbox(this)"></video>
+        </div>
+        <div class="card-body">
+          <h6 class="card-title">Product Overview</h6>
+          <p class="card-text">Short video showcasing key phone features.</p>
+        </div>
+      </div>
+
+      <div class="card" data-name="videos">
+        <div class="media-wrapper">
+          <video src="sample2.mp4" controls onclick="openLightbox(this)"></video>
+        </div>
+        <div class="card-body">
+          <h6 class="card-title">Unboxing Video</h6>
+          <p class="card-text">Complete unboxing and first impressions.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+      <span class="lightbox-close">&times;</span>
+      <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="Enlarged media">
+        <video id="lightbox-video" controls style="display:none;"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="Gallery.js"></script>
+</body>
+</html>

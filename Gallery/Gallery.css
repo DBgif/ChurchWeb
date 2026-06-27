@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #e7f2fd;
+}
+
+.container {
+  position: relative;
+  max-width: 1350px;
+  width: 100%;
+  padding: 20px;
+  margin: 50px auto;
+}
+
+.filter-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  background: #edf1ff;
+  transform: translateY(-1px);
+}
+
+button.active {
+  background: #4070f4;
+  color: #fff;
+}
+
+.filterable-cards {
+  display: flex;
+  margin-top: 25px;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex-grow: 1;
+  flex-basis: 300px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.card.hide {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgb(0 0 0 / 0.12);
+}
+
+.card img,
+.card video {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover img,
+.card:hover video {
+  transform: scale(1.05);
+}
+
+.media-wrapper {
+  position: relative;
+}
+
+.media-wrapper::after {
+  content: "▶";
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.card-body {
+  padding: 15px 20px 20px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.card-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9); z-index: 1000;
+  align-items: center; justify-content: center;
+}
+
+.lightbox.open { display: flex; }
+
+#lightbox-img, #lightbox-video {
+  max-width: 90%; max-height: 90%; border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute; top: 20px; right: 30px;
+  color: white; font-size: 40px; cursor: pointer;
+  font-weight: bold; transition: 0.3s;
+}
+
+.lightbox-close:hover { color: #ccc; }

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Grace Community Church</title>
+    <link rel="stylesheet" href="../Main.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Services Page Specific Styles - Blue White Black Theme -->
+    <style>
+        /* Services Page Specific Styles - Blue White Black Theme */
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --dark-blue: #1e3a8a;
+            --white: #ffffff;
+            --black: #111827;
+            --light-gray: #f8fafc;
+            --dark-gray: #1f2937;
+        }
+
+        .services-hero {
+            min-height: 60vh;
+            background: linear-gradient(135deg, rgba(30,64,175,0.9), rgba(59,130,246,0.7)), 
+                        url('../church-hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+        .services-hero .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .services-hero h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .services-hero p { 
+            font-size: 1.3rem; 
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+        .section-header p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+        }
+        
+        .services-grid, .ministries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(30,64,175,0.15);
+            border-color: var(--primary-blue);
+        }
+        .service-card.featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px solid var(--primary-blue);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card.featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+        }
+        
+        .service-time, .service-times {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 1rem 0;
+            display: inline-block;
+        }
+        .service-times {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .service-times .time {
+            background: var(--secondary-blue);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        .service-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark-gray);
+        }
+        .service-features i {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+        }
+        
+        .service-icon, .ministry-icon, .detail-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        .service-icon.large {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        .detail-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+        .detail-card h3 {
+            color: var(--black);
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+        .detail-card p {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        .ages {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        .cta-section .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn.primary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn.primary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30,64,175,0.3);
+        }
+        .btn.primary.large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn.secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .btn.secondary.large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .ministry-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        .ministry-card:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30,64,175,0.1);
+            border-color: var(--primary-blue);
+        }
+        .ministry-card h4 {
+            color: var(--black);
+            margin: 1rem 0 0.5rem;
+        }
+        .ministry-card p {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        footer p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero h1 { font-size: 2.5rem; }
+            .services-grid, .ministries-grid { grid-template-columns: 1fr; }
+            .service-card.featured { grid-column: span 1; }
+            .details-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .service-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <div class="hero-content">
+            <h1 data-aos="fade-up" data-aos-duration="1000">Our Church Services</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Authentic worship, genuine community, life-changing faith</p>
+        </div>
+    </section>
+
+    <!-- Main Services -->
+    <section class="services-main" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Worship Services</h2>
+                <p>Regular gatherings designed to draw you closer to God and our church family</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Featured Sunday Service -->
+                <div class="service-card featured" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-icon large"><i class="ri-heart-fill"></i></div>
+                    <h3>Sunday Worship Services</h3>
+                    <div class="service-times">
+                        <span class="time">9:00 AM</span>
+                        <span class="time">11:00 AM</span>
+                    </div>
+                    <p>Join our contemporary worship with passionate praise, Bible-centered preaching, and family-friendly atmosphere.</p>
+                    <ul class="service-features">
+                        <li><i class="ri-check-line"></i>Live worship band & choir</li>
+                        <li><i class="ri-check-line"></i>Nursery (0-3 years)</li>
+                        <li><i class="ri-check-line"></i>Kids Church (4-12 years)</li>
+                        <li><i class="ri-check-line"></i>Youth programs available</li>
+                    </ul>
+                    <a href="#register" class="btn primary">Plan Your Visit</a>
+                </div>
+
+                <!-- Other Services -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="ri-group-fill"></i></div>
+                    <h3>Youth Ministry</h3>
+                    <div class="service-time">Wednesdays • 6:00 PM</div>
+                    <p>Dynamic programs for teens & young adults - worship, Bible study, games, and mentorship.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon"><i class="ri-bookmark-fill"></i></div>
+                    <h3>Adult Bible Study</h3>
+                    <div class="service-time">Tuesdays • 7:00 PM</div>
+                    <p>Deep dive into God's Word together with practical application for daily life.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon"><i class="ri-hand-heart-fill"></i></div>
+                    <h3>Community Outreach</h3>
+                    <div class="service-time">Monthly Projects</div>
+                    <p>Serving Naic through food drives, medical missions, and community service projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="service-details">
+        <div class="container">
+            <div class="details-grid">
+                <div class="detail-card" data-aos="fade-right">
+                    <div class="detail-icon">
+                        <i class="ri-play-circle-fill"></i>
+                    </div>
+                    <h3>📺 Live Stream Available</h3>
+                    <p>Can't attend in person? Join us online every Sunday at 9AM & 11AM.</p>
+                    <a href="#live" class="btn secondary">Watch Live Stream</a>
+                </div>
+
+                <div class="detail-card" data-aos="fade-left">
+                    <div class="detail-icon">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <h3>👨‍👩‍👧‍👦 Children & Youth</h3>
+                    <p>Age-appropriate classes during Sunday services. Safe, fun, Bible-based learning.</p>
+                    <div class="ages" style="font-size: 0.9rem; margin-top: 1rem;">
+                        <span>👶 Nursery (0-3)</span><br>
+                        <span>👦 Kids (4-12)</span><br>
+                        <span>🧑‍🎓 Youth (13-18)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ministries -->
+    <section class="ministries">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Weekly Ministries</h2>
+                <p>Grow deeper in faith through our specialized small groups</p>
+            </div>
+            <div class="ministries-grid">
+                <div class="ministry-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ministry-icon"><i class="ri-women-fill"></i></div>
+                    <h4>Women's Ministry</h4>
+                    <p>1st & 3rd Fridays • 7PM</p>
+                </div>
+                <div class="ministry-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="ministry-icon"><i class="ri-men-line"></i></div>
+                    <h4>Men's Fellowship</h4>
+                    <p>2nd Saturdays • 8AM</p>
+                </div>
+                <div class="ministry-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="ministry-icon"><i class="ri-music-2-fill"></i></div>
+                    <h4>Worship Team</h4>
+                    <p>Rehearsals Thursdays • 7PM</p>
+                </div>
+                <div class="ministry-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="ministry-icon"><i class="ri-prayer-box-fill"></i></div>
+                    <h4>Prayer Meeting</h4>
+                    <p>Sundays • 10:30AM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Ready to Join Us This Sunday?</h2>
+                <p>We'd love to meet you and your family at 9AM or 11AM services!</p>
+                <div class="cta-buttons">
+                    <a href="#register" class="btn primary large">Plan Your Visit</a>
+                    <a href="#live" class="btn secondary large">Watch Live Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top -->
+    <a href="#services" class="back-to-top" data-aos="fade-in" style="background: var(--primary-blue); color: var(--white);">
+        <i class="ri-arrow-up-line"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2026 Jesus Christ Worthy All Praise Community Church INC Main. All rights reserved. | JCWPCC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../Main.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

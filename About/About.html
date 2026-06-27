@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c0c1a 0%, #1a1b2e 50%, #16213e 100%);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .about {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 204, 116, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .content img:hover {
+            transform: translateY(-12px) rotate(2deg);
+            box-shadow: 0 48px 96px rgba(0, 0, 0, 0.4);
+        }
+
+        .text {
+            padding: 0 1rem;
+        }
+
+        .text h1 {
+            color: #ffcc74;
+            font-size: clamp(48px, 8vw, 80px);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffcc74, #ffd4a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text h5 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(20px, 3vw, 24px);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .text p {
+            color: rgba(192, 196, 214, 0.8);
+            font-size: 1.25rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 204, 116, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 204, 116, 0.3);
+            color: #ffcc74;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 400;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 204, 116, 0.25);
+            border-color: #ffcc74;
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(255, 204, 116, 0.3);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features h3 {
+            color: #ffcc74;
+            font-size: clamp(20px, 3vw, 24px);
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .features h2 {
+            font-size: clamp(36px, 6vw, 48px);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 204, 116, 0.1);
+            border-color: rgba(255, 204, 116, 0.3);
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .feature-card h4 {
+            color: #ffcc74;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: rgba(192, 196, 214, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+            
+            .content img {
+                height: 400px;
+            }
+
+            .text {
+                order: -1;
+            }
+
+            .feature-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about {
+                padding: 1rem;
+            }
+            
+            .content img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="about">
+        <div class="content">
+            <div class="text">
+                <h1>About Us</h1>
+                <h5>Pushing Boundaries Together</h5>
+                <p>At our core, we prioritize pushing boundaries, embracing the unknown, and fostering a culture of continuous learning. With years of experience and deep industry knowledge, we're dedicated to transforming complex challenges into ingenious solutions.</p>
+                <a href="#features" class="cta-button">Connect Now</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team working together" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h3>About</h3>
+        <h2>Why Choose Our Visionary Team?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Why Choose Us" loading="lazy">
+                <div>
+                    <h4>Why Choose Us?</h4>
+                    <p>With years of experience and deep industry knowledge, we have a proven track record of success and are pushing ourselves to stay ahead of the curve.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Visionary Team" loading="lazy">
+                <div>
+                    <h4>Visionary Team</h4>
+                    <p>With a team of visionary engineers, developers, and creative minds, we embark on a journey to transform complex challenges into ingenious technological solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

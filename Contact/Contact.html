@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Poppins from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="Contact.css" />
+</head>
+<body>
+  <section class="contact-section">
+    <div class="section-header">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us today!</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="contact-row">
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <div class="contact-info-content">
+              <h4>Address</h4>
+              <p><br /><br /></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-info-content">
+              <h4>Phone</h4>
+              <p>561-456-2131</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-info-content">
+              <h4>Email</h4>
+              <p>example@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form id="contact-form" class="contact-form" autocomplete="off">
+            <h2>Send Message</h2>
+            <div class="input-box">
+              <input type="text" name="name" id="name" required />
+              <span>Full Name</span>
+            </div>
+            <div class="input-box">
+              <input type="email" name="email" id="email" required />
+              <span>Email</span>
+            </div>
+            <div class="input-box">
+              <textarea name="message" id="message" required></textarea>
+              <span>Type your message</span>
+            </div>
+            <div class="input-box">
+              <input type="submit" value="Send Message" />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
